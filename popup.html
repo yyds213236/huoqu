@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>获取</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="top-bar">
+      <div class="brand">
+        <img src="icons/48.png" width="30" height="30" alt="">
+        <span>获取</span>
+      </div>
+      <nav class="top-nav" aria-label="工作区">
+        <button type="button" class="nav-button" data-view="compose" aria-current="page">编辑</button>
+        <button type="button" class="nav-button" data-view="library">摘录库</button>
+        <button type="button" class="icon-button settings-button" data-view="settings" aria-label="设置" title="设置"><span data-icon="settings"></span></button>
+      </nav>
+    </header>
+
+    <main class="viewport" id="viewport">
+      <section id="compose-view" class="view compose" aria-label="编辑摘录">
+        <div class="capture-controls">
+          <div class="capture-modes" role="group" aria-label="获取范围">
+            <button type="button" id="article-mode" aria-pressed="true"><span data-icon="page"></span>当前网页</button>
+            <button type="button" id="selection-mode" aria-pressed="false" disabled><span data-icon="selection"></span>选中文字</button>
+          </div>
+          <button type="button" id="refresh-capture" class="icon-button refresh-button" aria-label="重新获取" title="重新获取"><span data-icon="refresh"></span></button>
+        </div>
+
+        <div class="document-heading">
+          <label for="note-title" class="visually-hidden">标题</label>
+          <textarea id="note-title" class="document-title" rows="1" placeholder="给摘录起个名字" spellcheck="false"></textarea>
+          <div id="source-caption" class="source-caption"><span data-icon="link"></span><span id="note-source">正在获取网页…</span></div>
+          <p id="capture-message" class="capture-message" role="status" hidden></p>
+        </div>
+
+        <div class="editor">
+          <div class="editor-bar">
+            <div class="editor-tabs" role="group" aria-label="正文视图">
+              <button type="button" id="edit-mode" aria-pressed="true">正文</button>
+              <button type="button" id="preview-mode" aria-pressed="false">预览</button>
+            </div>
+            <output id="body-count" class="body-count" for="note-body">0 字</output>
+          </div>
+          <textarea id="note-body" class="note-body" aria-label="Markdown 正文" rows="9" placeholder="摘录内容会显示在这里，也可以直接写 Markdown。" wrap="soft" spellcheck="false"></textarea>
+          <article id="note-preview" class="note-preview" aria-label="Markdown 预览" hidden></article>
+        </div>
+      </section>
+
+      <section id="library-view" class="view library" aria-labelledby="library-heading" hidden>
+        <div class="view-heading">
+          <h1 id="library-heading">摘录库</h1>
+          <p id="library-meta">保存在当前浏览器</p>
+        </div>
+        <div id="note-list" class="note-list"></div>
+      </section>
+
+      <section id="settings-view" class="view settings" aria-labelledby="settings-heading" hidden>
+        <div class="view-heading">
+          <h1 id="settings-heading">设置</h1>
+          <p>管理图片提取和 Markdown 的导出方式。</p>
+        </div>
+        <form id="settings-form">
+          <fieldset>
+            <legend>内容和来源</legend>
+            <label class="check-row"><input type="checkbox" id="include-images">提取正文中的图片链接</label>
+            <label class="check-row"><input type="checkbox" id="include-source">导出时附上来源和摘录日期</label>
+          </fieldset>
+          <fieldset class="fields">
+            <legend>Obsidian</legend>
+            <label for="vault-name" class="field-label">仓库名称<span>可选</span></label>
+            <input type="text" id="vault-name" placeholder="留空时使用 Obsidian 的默认仓库">
+            <label for="vault-folder" class="field-label">保存文件夹<span>可选</span></label>
+            <input type="text" id="vault-folder" placeholder="例如 摘录/网页">
+          </fieldset>
+          <button type="submit" class="button primary">保存设置</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="bottom-bar">
+      <p class="feedback" id="feedback" role="status" hidden></p>
+      <div class="actions" id="compose-actions">
+        <button type="button" class="button text-button" id="save-note"><span data-icon="bookmark"></span><span id="save-label">存入摘录</span></button>
+        <div class="export-actions">
+          <button type="button" class="button quiet" id="copy-note"><span data-icon="copy"></span>复制</button>
+          <button type="button" class="button primary" id="download-note"><span data-icon="download"></span>下载 .md</button>
+          <details id="export-menu" class="export-menu">
+            <summary class="icon-button more-button" aria-label="更多导出方式" title="更多导出方式"><span data-icon="more"></span></summary>
+            <div class="menu-items"><button type="button" class="menu-item" id="obsidian-note"><span data-icon="external"></span>在 Obsidian 新建笔记</button></div>
+          </details>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
